@@ -718,6 +718,7 @@ function crearCalendario() {
    ACTUALISER
    ===================================================== */
 
+```javascript
 function actualizar() {
 
     const diaActual = obtenerDiaActual();
@@ -726,17 +727,24 @@ function actualizar() {
     /*
        AVANT LE 1er DÉCEMBRE
 
-       => uniquement dia0.png
-       => pas de calendrier
+       => on affiche le calendrier
+       => toutes les cases sont verrouillées
+       => fond = dia0.png
+       => message spécial
     */
 
     if (diaActual === 0) {
 
-        contenido.style.display = "none";
+        contenido.style.display = "flex";
 
         fond.style.display = "block";
 
         cambiarFondo(0);
+
+        estado.textContent =
+            "❤️ Attends jusqu'à demain mon coeur ❤️";
+
+        crearCalendario();
 
         return;
     }
@@ -780,6 +788,7 @@ function actualizar() {
 
     cambiarFondo(diaActual);
 }
+```
 
 
 /* =====================================================
