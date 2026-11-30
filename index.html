@@ -351,10 +351,17 @@ h1 {
 
 <body>
 
-<!-- FOND -->
+<!-- =========================
+     FOND
+     ========================= -->
+
 <div id="fond"></div>
 
-<!-- CONTENU -->
+
+<!-- =========================
+     CONTENU
+     ========================= -->
+
 <div id="contenu">
 
     <h1>🎄 Calendrier de l'Avent 🎄</h1>
@@ -365,7 +372,11 @@ h1 {
 
 </div>
 
-<!-- MODALE -->
+
+<!-- =========================
+     MODALE
+     ========================= -->
+
 <div id="modal">
 
     <div id="boiteModal">
@@ -381,6 +392,7 @@ h1 {
     </div>
 
 </div>
+
 
 <script>
 
@@ -552,14 +564,16 @@ function obtenerDiaActual() {
     const mes = ahora.getMonth();
     const dia = ahora.getDate();
 
+
     /*
-       Novembre ou avant :
-       on affiche le jour 0.
+       Avant décembre :
+       jour 0
     */
 
     if (mes < 11) {
         return 0;
     }
+
 
     /*
        Décembre
@@ -571,17 +585,13 @@ function obtenerDiaActual() {
             return dia;
         }
 
-        /*
-           Après le 12 décembre :
-           tous les jours sont disponibles.
-        */
-
         if (dia > 12) {
             return 12;
         }
 
         return 0;
     }
+
 
     /*
        Après décembre :
@@ -598,12 +608,6 @@ function obtenerDiaActual() {
 
 function cambiarFondo(numero) {
 
-    /*
-       Jour 0 = dia0.png
-       Jour 1 = dia1.png
-       etc.
-    */
-
     const nuevaImagen = `dia${numero}.png`;
 
     fond.style.backgroundImage = `url("${nuevaImagen}")`;
@@ -618,22 +622,25 @@ function abrirDia(numero) {
 
     const diaActual = obtenerDiaActual();
 
+
     /*
-       Les jours futurs sont verrouillés.
+       Jour futur = verrouillé
     */
 
     if (numero > diaActual) {
         return;
     }
 
+
     /*
-       Changer le fond.
+       Changer le fond
     */
 
     cambiarFondo(numero);
 
+
     /*
-       Afficher le texte.
+       Récupérer le message
     */
 
     const sorpresa = sorpresas[numero - 1];
@@ -641,6 +648,11 @@ function abrirDia(numero) {
     if (!sorpresa) {
         return;
     }
+
+
+    /*
+       Afficher le message
+    */
 
     tituloModal.textContent = sorpresa.titulo;
 
@@ -659,6 +671,7 @@ function crearCalendario() {
     calendario.innerHTML = "";
 
     const diaActual = obtenerDiaActual();
+
 
     for (let numero = 1; numero <= 12; numero++) {
 
@@ -718,7 +731,6 @@ function crearCalendario() {
    ACTUALISER
    ===================================================== */
 
-javascript
 function actualizar() {
 
     const diaActual = obtenerDiaActual();
@@ -727,10 +739,9 @@ function actualizar() {
     /*
        AVANT LE 1er DÉCEMBRE
 
-       => on affiche le calendrier
-       => toutes les cases sont verrouillées
-       => fond = dia0.png
-       => message spécial
+       Toutes les cases sont visibles
+       Toutes les cases sont verrouillées
+       Fond = dia0.png
     */
 
     if (diaActual === 0) {
@@ -760,7 +771,7 @@ function actualizar() {
 
 
     /*
-       Message
+       Message d'état
     */
 
     if (diaActual >= 12) {
@@ -788,7 +799,6 @@ function actualizar() {
 
     cambiarFondo(diaActual);
 }
-```
 
 
 /* =====================================================
