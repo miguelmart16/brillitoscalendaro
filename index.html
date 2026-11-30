@@ -33,7 +33,7 @@ body {
     position: fixed;
     inset: 0;
 
-    background-image: url("dia1.png");
+    background-image: url("dia0.png");
     background-repeat: no-repeat;
     background-position: center center;
     background-size: contain;
@@ -44,7 +44,7 @@ body {
 }
 
 /* =========================
-   CONTENU PRINCIPAL
+   CONTENU
    ========================= */
 
 #contenu {
@@ -81,7 +81,7 @@ h1 {
 }
 
 /* =========================
-   MESSAGE D'ETAT
+   ÉTAT
    ========================= */
 
 #etat {
@@ -297,22 +297,6 @@ h1 {
 }
 
 /* =========================
-   ÉCRAN NOIR AVANT LE 1er DÉCEMBRE
-   ========================= */
-
-#ecranNoir {
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 100;
-
-    display: none;
-
-    background: #000;
-}
-
-/* =========================
    MOBILE
    ========================= */
 
@@ -367,9 +351,6 @@ h1 {
 
 <body>
 
-<!-- ÉCRAN NOIR AVANT LE 1er DÉCEMBRE -->
-<div id="ecranNoir"></div>
-
 <!-- FOND -->
 <div id="fond"></div>
 
@@ -407,208 +388,178 @@ h1 {
    CONFIGURATION
    ===================================================== */
 
-/*
-   IMPORTANT :
-
-   false = calendrier définitif
-   true  = mode test
-
-   Pour le calendrier réel, laisser false.
-*/
-
 const MODO_PRUEBA = false;
 
 
 /* =====================================================
-   MESSAGES DES 12 JOURS
+   MESSAGES COMPLETS
    ===================================================== */
 
 const sorpresas = [
 
     {
-        titulo: "Jour 1 🎄",
-        texto: `Coucou mi brillitos…
+        titulo: "Jour 1 🎁",
+        texto: `J'espère que ça te fasse plaisir ce petit calendrier que je t'ai préparé.
+Chaque jour, tu devras venir ici et découvrir ton prochain mot.
 
-Je voulais commencer ce petit calendrier avec quelque chose de simple :
+Aujourd'hui, je vais m'arrêter en disant juste les premiers mots qui me viennent .
 
 Je t'aime. 💛`
     },
 
     {
         titulo: "Jour 2 🎁",
-        texto: `Voilà ici pour le 2ème jour suuu…
+        texto: `Voilà ici pour le 2ème jour suuu
 
-Vraiment t'es la meilleure.
+Ça me fait un très grand plaisir de te revoir ici mon coeur 💛.
 
-Et je suis tellement heureux de pouvoir partager tout ça avec toi. ❤️`
+J'ai jamais assez de mots pour t'expliquer jusqu'à quel point je t'aime 🥰🥰.
+
+Vraiement t'es la meilleure et j'espère pouvoir être toujours avec toi.`
     },
 
     {
-        titulo: "Jour 3 ✨",
-        texto: `La meilleure du monde…
+        titulo: "Jour 3 🎁",
+        texto: `La meilleure du monde
 
-Je ne sais même pas comment expliquer à quel point tu comptes pour moi.
+La plus belle, celle qui illumine mes jours ☀️.
 
-Je suis vraiment chanceux de t'avoir dans ma vie. ❤️`
+La verité que la vie sans toi serait tellement sombre et triste.
+
+Je pense j'aurais jamais pensé d'être si heureux 😘😘`
     },
 
     {
-        titulo: "Jour 4 💛",
-        texto: `Brillitos…
+        titulo: "Jour 4 🎁",
+        texto: `Brillitos
 
-Niña bonita.
-Mi amor.
-Mi corazón.
+Niña bonita. Mi amor. Mi corazón 💛.
 
-Tout simplement toi. ❤️`
+Tantas palabras bonitas que tengo para describirte que podría pasar una vida entera haciendolo.
+
+Te amo con toda mi alma 😘😘`
     },
 
     {
-        titulo: "Jour 5 🎄",
-        texto: `La vérité, il faut lui dire à aucun…
-
-Kokin, tornade, Victor et Carotte…
-
-Voilà, maintenant tu sais. 😂❤️`
+        titulo: "Jour 5 🎁",
+        texto: `La verité, il faut lui dire à aucun. Mais en vrai y a pas un top.
+Je t'aime toi, kokin, tornade, victor et carotte au même niveau (surtout toi).
+Je m'imaginais jamais avec des animals, mais grâce à toi j'ai appris quest-ce que c'est "avoir" un animal et j'adore, je peux pas concevoir une vie sans toi ni eux maintenant.`
     },
 
     {
-        titulo: "Jour 6 🎨",
-        texto: `Quand je te vois j'ai l'impression de voir une œuvre d'art…
+        titulo: "Jour 6 🎁",
+        texto: `Quand je te vois je l'impression de voire une ouevre d'art.
 
-Vraiment, t'es magnifique.
+C'est pas normal d'être si belle. Pour pouvoir d'écrire ta beauté il faudrait écrire une nouvelle langue au niveau de ta existence 😘😘.
 
-Et pas seulement extérieurement. ❤️`
+Je me perds dans tes beaux yeux, ton incroyable cheveux, ta façon de parler, ta façon d'agir, c'est juste incomparable 😍😍`
     },
 
     {
-        titulo: "Jour 7 ❤️",
-        texto: `9 mois…
+        titulo: "Jour 7 🎁",
+        texto: `Et voilà. 9 MOIS ! 9 meraveilleus mois ou la pawtitude fait que grandir.
 
-9 mois que tu fais partie de ma vie.
-
-Et j'espère que ce n'est que le début d'une très longue histoire. ❤️`
+T'arrives a me dire ça fait 1 année que je ferais 9 mois avec une fille, je l'aurais pas cru, mais en plus tu me dis qu'elle serait toi, je l'aurais jamais pu imaginer.
+Chaque journée avec toi est incore plus belle que l'anterieure, et je tombe chaque fois plus dans cette amour que t'as fait ressortir que je peux pas imaginer une limite.
+Je m'imagine pas juste un vie avec toi, je m'imagine c'est toi et moi toujours. Même après la mort, même si on est en vie à nouveau. Je suis sûr que c'est qu'on a c'est si spècial que ça traspasse les limites de temps et de l'univers.
+Te quiero un monton brillitos 💛`
     },
 
     {
-        titulo: "Jour 8 🐨",
-        texto: `Quoi dire ?
+        titulo: "Jour 8 🎁",
+        texto: `Quoi dire? Je sais pas. Ça m'arrive de plus avoir de mots et c'est chiant. Mais au même temps, questce que je t'ai pas déjà dit?
 
-Je sais pas…
+Chaque moment je me rappele de toi je fais une tête que je connaissait pas. Chaque fois j'essaie de parler j'ai peur de dire un mauvais truc, de me tromper.
 
-Petite koala d'amour. 🐨❤️
-
-Juste envie de te faire un gros câlin.`
+Mais après je me rappele que tout ce que j'ai à dire c'est de l'amour que je resents pour toi et comment j'adore cette petite koala d'amour qui est dans ma vie 🥰🥰`
     },
 
     {
-        titulo: "Jour 9 💕",
-        texto: `Dire que je te connais c'est pas facile…
+        titulo: "Jour 9 🎁",
+        texto: `Dire que je te connais c'est pas facile. Comment je peux faire cette affirmation si chaque fois je découvre un nouveau truc avec toi
 
-Parce qu'il y a tellement de choses que j'aime chez toi.
+Un nouveau aspecte de ta vie, de tes sentiments, de tes peurs. Comme l'autre fois que j'ai vu ton vrai rire après un moment.
 
-Et chaque jour je découvre encore quelque chose de nouveau. ❤️`
+Le plaisir qui me provoque te faire sentir comme ça est exceptionnel et je le changerais pour rien du monde. J'espère y arriver toujours à faire ça 😘😘`
     },
 
     {
-        titulo: "Jour 10 ❤️",
-        texto: `Je t'aime.
+        titulo: "Jour 10 🎁",
+        texto: `Je t'aime. Voilà. J'ai tout dit dès que je ressents.
 
-Voilà…
+FAUX. Je t'aime, te quiero, te amo, te adoro. Quand tu fais l'enfant, les moments coquins, les blagues, les valabas, m'eloigner de toi, j'aime tout ce qu'on construit ensemble et j'ai hâte de continuer à construire des trucs à tes côtés.
 
-FAUX.
-
-Je t'aime, te quiero, te amo… ❤️
-
-Et même ça ne suffit pas pour dire tout ce que je ressens.`
+Je veux dormir à ton côté, être là pour les moments difficiles, faciles, tes pleures, tes angoisses, je suis là pour tout ça et encore plus 💛💛`
     },
 
     {
-        titulo: "Jour 11 🌟",
-        texto: `Lo eres todo…
+        titulo: "Jour 11 🎁",
+        texto: `Lo eres todo. Une des premieres chansons je t'ai dit et qui veut dire que t'es tout.
 
-Tu es une personne incroyable.
+Et oui mon coeur, t'es tout ce que je désire, que j'aime et que je veux dans cette vie et toutes les prochaines. Si le multiverse existe, et surement il le fait, je me permets de dire que je suis dans toutes les relités avec toi.
 
-Et je suis tellement heureux de pouvoir vivre toutes ces petites choses avec toi. ❤️`
+Tes bisous, tes calins, tes regards, je peux juste m'arreter et admirer toutes cettes actions d'amour et affection que tu me donnes et les rendre avec au moins la même force 😘😘`
     },
 
     {
-        titulo: "Jour 12 🎄❤️",
-        texto: `Joyeux Noël mon amour. 🎄❤️
+        titulo: "Jour 12 🎁",
+        texto: `Et désolé, mais on arrive à la fin. J'aurais bien aimé faire un peu plus car tu mérites encore plus que juste 12 jours. J'aimerais bien pouvoir te donner tout ce que tu mérites.
 
-Notre premier Noël ensemble.
+Mais actuellement je peux faire que ça, et je me permets de dire que les prochaines fois t'aurais bien plus ou avec plus d'amour, mais jamais moins que ça.
 
-J'espère que ce n'est que le premier d'une très longue liste.
+Je t'aime et j'aime le fait de passer notre premier noel ensemble, même si on sera pas ensemble physiquement, je t'aurais dans mon coeur le 24, 25, 31 et le 2027 et toute la suite.
 
-Merci d'être toi.
-Merci d'être dans ma vie.
+Je t'aime et je sais que tu m'aimes aussi, et ça c'est un truc si difficile de trouver et si beau, que je pense le garder pour toujours.
 
-Je t'aime plus que tout.
+T'as pas juste les mots comme cadeau, une fois fini je te passerais toutes les images de façon tu puisses les garder mon coeur 💛.
 
-Joyeux Noël, mi brillitos. ❤️`
+Et rappele toi toujours, je sais pas encore pourquoi mais juste "chachacha" et, j'espère tu comprendras tout toujours, de la même façon que tu m'as fait et tu continues à me faire comprendre ce que c'est l'amour.
+
+Je t'aime brillitos, ton beau-parleur😘😘`
     }
 
 ];
 
 
 /* =====================================================
-   ÉLÉMENTS HTML
+   ÉLÉMENTS
    ===================================================== */
 
 const fond = document.getElementById("fond");
-
 const contenido = document.getElementById("contenu");
-
 const calendario = document.getElementById("calendario");
-
 const estado = document.getElementById("etat");
 
 const modal = document.getElementById("modal");
-
 const tituloModal = document.getElementById("titreModal");
-
 const textoModal = document.getElementById("texto");
-
 const botonCerrar = document.getElementById("fermer");
-
-const pantallaNegra = document.getElementById("ecranNoir");
 
 
 /* =====================================================
-   DÉTERMINER LE JOUR DÉVERROUILLÉ
+   JOUR ACTUEL
    ===================================================== */
 
-function obtenerDiaDesbloqueado() {
-
-    /*
-       MODE TEST
-    */
+function obtenerDiaActual() {
 
     if (MODO_PRUEBA) {
         return 12;
     }
 
-
-    /*
-       MODE RÉEL
-    */
-
     const ahora = new Date();
 
     const mes = ahora.getMonth();
-
     const dia = ahora.getDate();
 
-
     /*
-       Novembre ou avant
-       => rien n'est visible
+       Novembre ou avant :
+       on affiche le jour 0.
     */
 
     if (mes < 11) {
         return 0;
     }
-
 
     /*
        Décembre
@@ -616,21 +567,25 @@ function obtenerDiaDesbloqueado() {
 
     if (mes === 11) {
 
-        if (dia < 1) {
-            return 0;
+        if (dia >= 1 && dia <= 12) {
+            return dia;
         }
 
-        if (dia >= 12) {
+        /*
+           Après le 12 décembre :
+           tous les jours sont disponibles.
+        */
+
+        if (dia > 12) {
             return 12;
         }
 
-        return dia;
+        return 0;
     }
 
-
     /*
-       Après décembre
-       => tous les jours restent disponibles
+       Après décembre :
+       tous les jours restent disponibles.
     */
 
     return 12;
@@ -643,9 +598,11 @@ function obtenerDiaDesbloqueado() {
 
 function cambiarFondo(numero) {
 
-    if (numero < 1 || numero > 12) {
-        return;
-    }
+    /*
+       Jour 0 = dia0.png
+       Jour 1 = dia1.png
+       etc.
+    */
 
     const nuevaImagen = `dia${numero}.png`;
 
@@ -659,22 +616,24 @@ function cambiarFondo(numero) {
 
 function abrirDia(numero) {
 
-    const diaDesbloqueado = obtenerDiaDesbloqueado();
+    const diaActual = obtenerDiaActual();
 
-    if (numero > diaDesbloqueado) {
+    /*
+       Les jours futurs sont verrouillés.
+    */
+
+    if (numero > diaActual) {
         return;
     }
 
-
     /*
-       Changer le fond immédiatement
+       Changer le fond.
     */
 
     cambiarFondo(numero);
 
-
     /*
-       Afficher le message
+       Afficher le texte.
     */
 
     const sorpresa = sorpresas[numero - 1];
@@ -692,16 +651,6 @@ function abrirDia(numero) {
 
 
 /* =====================================================
-   FERMER LA MODALE
-   ===================================================== */
-
-function cerrarModal() {
-
-    modal.style.display = "none";
-}
-
-
-/* =====================================================
    CRÉER LE CALENDRIER
    ===================================================== */
 
@@ -709,9 +658,7 @@ function crearCalendario() {
 
     calendario.innerHTML = "";
 
-
-    const diaDesbloqueado = obtenerDiaDesbloqueado();
-
+    const diaActual = obtenerDiaActual();
 
     for (let numero = 1; numero <= 12; numero++) {
 
@@ -737,7 +684,7 @@ function crearCalendario() {
            Jour verrouillé
         */
 
-        if (numero > diaDesbloqueado) {
+        if (numero > diaActual) {
 
             elemento.classList.add("verrouille");
 
@@ -748,7 +695,6 @@ function crearCalendario() {
             cadenas.textContent = "🔒";
 
             elemento.appendChild(cadenas);
-
         }
 
 
@@ -774,22 +720,23 @@ function crearCalendario() {
 
 function actualizar() {
 
-    const diaDesbloqueado = obtenerDiaDesbloqueado();
+    const diaActual = obtenerDiaActual();
 
 
     /*
        AVANT LE 1er DÉCEMBRE
-       
-       => écran complètement noir
+
+       => uniquement dia0.png
+       => pas de calendrier
     */
 
-    if (diaDesbloqueado === 0) {
-
-        pantallaNegra.style.display = "block";
+    if (diaActual === 0) {
 
         contenido.style.display = "none";
 
-        fond.style.display = "none";
+        fond.style.display = "block";
+
+        cambiarFondo(0);
 
         return;
     }
@@ -797,11 +744,7 @@ function actualizar() {
 
     /*
        À partir du 1er décembre
-       
-       => calendrier visible
     */
-
-    pantallaNegra.style.display = "none";
 
     contenido.style.display = "flex";
 
@@ -809,10 +752,10 @@ function actualizar() {
 
 
     /*
-       Message d'état
+       Message
     */
 
-    if (diaDesbloqueado >= 12) {
+    if (diaActual >= 12) {
 
         estado.textContent =
             "🎄 Tous les jours sont déverrouillés ! 🎄";
@@ -820,7 +763,7 @@ function actualizar() {
     } else {
 
         estado.textContent =
-            `🎁 Jour ${diaDesbloqueado} — ${diaDesbloqueado} jour(s) déverrouillé(s)`;
+            `🎁 Jour ${diaActual} — ${diaActual} jour(s) déverrouillé(s)`;
     }
 
 
@@ -832,21 +775,20 @@ function actualizar() {
 
 
     /*
-       Afficher automatiquement le fond
-       du dernier jour disponible.
+       Fond du jour actuel
     */
 
-    cambiarFondo(diaDesbloqueado);
+    cambiarFondo(diaActual);
 }
 
 
 /* =====================================================
-   FERMER AVEC LE BOUTON
+   FERMER LA MODALE
    ===================================================== */
 
 botonCerrar.addEventListener("click", function() {
 
-    cerrarModal();
+    modal.style.display = "none";
 
 });
 
@@ -859,7 +801,7 @@ modal.addEventListener("click", function(event) {
 
     if (event.target === modal) {
 
-        cerrarModal();
+        modal.style.display = "none";
 
     }
 
@@ -874,7 +816,7 @@ document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
 
-        cerrarModal();
+        modal.style.display = "none";
 
     }
 
@@ -882,7 +824,7 @@ document.addEventListener("keydown", function(event) {
 
 
 /* =====================================================
-   PREMIÈRE MISE À JOUR
+   DÉMARRAGE
    ===================================================== */
 
 actualizar();
@@ -891,14 +833,6 @@ actualizar();
 /* =====================================================
    VÉRIFICATION AUTOMATIQUE
    ===================================================== */
-
-/*
-   Vérifie régulièrement la date.
-
-   Ainsi, si la page reste ouverte
-   pendant le passage au jour suivant,
-   le nouveau jour apparaît automatiquement.
-*/
 
 setInterval(function() {
 
