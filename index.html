@@ -1,8 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Calendrier de l'Avent</title>
 
 <style>
@@ -10,7 +12,8 @@
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     height: 100%;
     margin: 0;
@@ -19,34 +22,32 @@ html, body {
 body {
     font-family: Georgia, "Times New Roman", serif;
     overflow: hidden;
+    background: #000;
 }
 
-/* =========================================================
-   FONDO
-   ========================================================= */
+/* =========================
+   FOND
+   ========================= */
 
-#fondo {
+#fond {
     position: fixed;
     inset: 0;
-    z-index: 0;
 
     background-image: url("dia1.png");
-
-    /* Mostrar TODA la imagen 1280x720 */
-    background-size: contain;
-    background-position: center;
     background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
 
-    /* Rellena los espacios que queden fuera de la imagen */
     background-color: #111;
 
+    z-index: 0;
 }
 
-/* =========================================================
-   CONTENIDO
-   ========================================================= */
+/* =========================
+   CONTENU PRINCIPAL
+   ========================= */
 
-#contenido {
+#contenu {
     position: relative;
     z-index: 2;
 
@@ -58,25 +59,48 @@ body {
     align-items: center;
     justify-content: center;
 
-    padding: 3vh 3vw;
+    padding: 20px;
 }
 
+/* =========================
+   TITRE
+   ========================= */
+
 h1 {
-    margin: 0 0 2vh;
+    margin: 0 0 25px 0;
 
     color: white;
-    font-size: clamp(28px, 4vw, 55px);
+
+    font-size: clamp(24px, 4vw, 48px);
 
     text-align: center;
 
     text-shadow:
-        0 3px 8px rgba(0,0,0,.8),
-        0 0 18px rgba(0,0,0,.5);
+        0 3px 8px rgba(0,0,0,.9),
+        0 0 15px rgba(0,0,0,.8);
 }
 
-/* =========================================================
-   CALENDARIO
-   ========================================================= */
+/* =========================
+   MESSAGE D'ETAT
+   ========================= */
+
+#etat {
+    color: white;
+
+    font-size: clamp(15px, 2vw, 22px);
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    text-shadow: 0 3px 7px rgba(0,0,0,.9);
+
+    min-height: 28px;
+}
+
+/* =========================
+   CALENDRIER
+   ========================= */
 
 #calendario {
     width: min(680px, 72vw);
@@ -89,169 +113,253 @@ h1 {
 
     gap: clamp(6px, 1vw, 14px);
 }
+
+/* =========================
+   CASE JOUR
+   ========================= */
+
 .dia {
-    border: 2px solid rgba(255,255,255,.9);
-    border-radius: 15px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(125, 20, 35, .78),
-            rgba(55, 8, 15, .78)
-        );
-
-    color: white;
-    
-    backdrop-filter: blur(2px);
-
-    cursor: pointer;
+    position: relative;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    position: relative;
+    border: 2px solid rgba(255,255,255,.75);
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(120,0,0,.75),
+            rgba(60,0,0,.82)
+        );
+
+    backdrop-filter: blur(2px);
+
+    cursor: pointer;
 
     box-shadow:
-        0 6px 14px rgba(0,0,0,.4),
-        inset 0 0 0 1px rgba(255,255,255,.15);
-}
-.dia:hover:not(.bloqueado) {
-    transform: scale(1.04);
-    filter: brightness(1.15);
+        0 5px 15px rgba(0,0,0,.5);
+
+    user-select: none;
 }
 
-.dia::before {
-    content: "✦";
-    position: absolute;
-    top: 7px;
-    left: 10px;
-    font-size: 15px;
+.dia:hover {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(170,0,0,.85),
+            rgba(90,0,0,.9)
+        );
 }
 
-.dia::after {
-    content: "❄";
-    position: absolute;
-    right: 10px;
-    bottom: 7px;
-    font-size: 18px;
+/* =========================
+   JOUR VERROUILLÉ
+   ========================= */
+
+.dia.verrouille {
+    cursor: not-allowed;
+
+    opacity: .48;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(40,40,40,.75),
+            rgba(10,10,10,.85)
+        );
 }
+
+.dia.verrouille:hover {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(40,40,40,.75),
+            rgba(10,10,10,.85)
+        );
+}
+
+/* =========================
+   NUMÉRO
+   ========================= */
 
 .numero {
-    font-size: clamp(28px, 4vw, 52px);
-    font-weight: bold;
-    text-shadow: 0 4px 8px rgba(0,0,0,.7);
-}
-.bloqueado {
-    cursor: not-allowed;
-    filter: grayscale(.7) brightness(.5);
-    opacity: .7;
-}
-
-.bloqueado .numero::after {
-    content: " 🔒";
-    font-size: .35em;
-}
-
-/* =========================================================
-   ESTADO
-   ========================================================= */
-
-#estado {
-    margin-top: 1.5vh;
-
     color: white;
 
-    font-size: clamp(14px, 1.5vw, 19px);
+    font-size: clamp(28px, 4vw, 52px);
 
-    text-shadow: 0 2px 6px rgba(0,0,0,.9);
+    font-weight: bold;
 
-    text-align: center;
+    text-shadow:
+        0 4px 8px rgba(0,0,0,.7);
 }
 
-/* =========================================================
-   MODAL
-   ========================================================= */
+/* =========================
+   CADENAS
+   ========================= */
+
+.cadenas {
+    position: absolute;
+
+    right: 8px;
+    bottom: 6px;
+
+    font-size: clamp(14px, 2vw, 22px);
+}
+
+/* =========================
+   MODALE
+   ========================= */
 
 #modal {
-    display: none;
-
     position: fixed;
+
     inset: 0;
 
-    z-index: 10;
+    z-index: 20;
 
-    background: rgba(0,0,0,.72);
+    display: none;
 
     align-items: center;
     justify-content: center;
 
     padding: 20px;
+
+    background: rgba(0,0,0,.72);
 }
 
-#ventana {
-    width: min(650px, 94vw);
-    max-height: 90vh;
+#boiteModal {
+    width: min(600px, 92vw);
 
-    overflow: auto;
+    max-height: 85vh;
 
-    background: #fffaf0;
-    color: #2b1710;
-
-    border-radius: 22px;
+    overflow-y: auto;
 
     padding: 30px;
 
+    border-radius: 20px;
+
+    border: 2px solid rgba(255,255,255,.8);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(100,0,0,.97),
+            rgba(45,0,0,.98)
+        );
+
+    color: white;
+
     text-align: center;
 
-    box-shadow: 0 20px 70px rgba(0,0,0,.6);
-
-    position: relative;
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.8);
 }
 
-#cerrar {
-    position: absolute;
+#titreModal {
+    margin-top: 0;
 
-    top: 10px;
-    right: 15px;
-
-    border: 0;
-    background: transparent;
-
-    font-size: 30px;
-
-    cursor: pointer;
-
-    color: #4b1818;
-}
-
-#titulo {
-    margin-top: 5px;
-
-    font-size: clamp(24px, 4vw, 38px);
+    font-size: clamp(24px, 5vw, 38px);
 }
 
 #texto {
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: clamp(17px, 2.8vw, 23px);
+
+    line-height: 1.6;
+
     white-space: pre-line;
 }
 
-/* =========================================================
-   MÓVIL
-   ========================================================= */
+#fermer {
+    margin-top: 20px;
+
+    padding: 10px 24px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #700000;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+#fermer:hover {
+    background: #eee;
+}
+
+/* =========================
+   ÉCRAN NOIR AVANT LE 1er DÉCEMBRE
+   ========================= */
+
+#ecranNoir {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: none;
+
+    background: #000;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
 
 @media (max-width: 700px) {
 
+    #contenu {
+        padding: 12px;
+    }
+
+    h1 {
+        margin-bottom: 12px;
+    }
+
+    #etat {
+        margin-bottom: 12px;
+    }
+
     #calendario {
-        width: 94vw;
-        height: 70vh;
-        gap: 7px;
+        width: min(92vw, 600px);
+        height: min(62vh, 500px);
+
+        gap: 6px;
     }
 
     .dia {
-        border-width: 2px;
-        border-radius: 12px;
+        border-radius: 10px;
+    }
+
+    #boiteModal {
+        padding: 22px;
+    }
+}
+
+@media (max-height: 650px) {
+
+    h1 {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    #etat {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    #calendario {
+        height: 72vh;
     }
 }
 </style>
@@ -259,286 +367,230 @@ h1 {
 
 <body>
 
-<!--
-    =========================================================
-    IMÁGENES DE FONDO
+<!-- ÉCRAN NOIR AVANT LE 1er DÉCEMBRE -->
+<div id="ecranNoir"></div>
 
-    Por ahora solo necesitas:
+<!-- FOND -->
+<div id="fond"></div>
 
-        dia1.png
-        dia2.png
-
-    Cuando tengas más:
-
-        dia3.png
-        dia4.png
-        ...
-        dia12.png
-
-    Todas en la MISMA carpeta que este HTML.
-    =========================================================
--->
-
-<div id="fondo"></div>
-
-<!-- Capa usada para la animación de "romperse desde el centro" -->
-<div id="contenido">
+<!-- CONTENU -->
+<div id="contenu">
 
     <h1>🎄 Calendrier de l'Avent 🎄</h1>
 
-    <div id="calendario"></div>
+    <div id="etat"></div>
 
-    <div id="estado"></div>
+    <div id="calendario"></div>
 
 </div>
 
-
-<!-- =========================================================
-     VENTANA AL HACER CLICK
-     ========================================================= -->
-
+<!-- MODALE -->
 <div id="modal">
 
-    <div id="ventana">
+    <div id="boiteModal">
 
-        <button id="cerrar" onclick="cerrarModal()">×</button>
+        <h2 id="titreModal"></h2>
 
-        <h2 id="titulo"></h2>
+        <div id="texto"></div>
 
-        <p id="texto"></p>
+        <button id="fermer">
+            Fermer ❤️
+        </button>
 
     </div>
 
 </div>
 
-
 <script>
 
-/* ============================================================
-   CONFIGURACIÓN
-   ============================================================ */
+/* =====================================================
+   CONFIGURATION
+   ===================================================== */
 
 /*
-   TRUE = para probar.
+   IMPORTANT :
 
-   Cada 10 segundos aparece un nuevo día.
+   false = calendrier définitif
+   true  = mode test
 
-   FALSE = calendario real.
-
-   En diciembre:
-   día 1 -> se abre el 1
-   día 2 -> se abren 1 y 2
-   día 3 -> se abren 1, 2 y 3
-   etc.
+   Pour le calendrier réel, laisser false.
 */
 
 const MODO_PRUEBA = false;
 
 
-/*
-   Solo se utiliza cuando MODO_PRUEBA = true.
-*/
-const SEGUNDOS_POR_DIA = 1;
-
-
-/*
-   Déjalo en null.
-
-   Si quieres probar directamente el día 3,
-   puedes poner:
-
-       const DIA_PRUEBA_FIJO = 3;
-
-   Y luego volver a poner null.
-*/
-const DIA_PRUEBA_FIJO = null;
-
-
-/* ============================================================
-   AQUÍ PUEDES PERSONALIZAR LO QUE PASA AL ABRIR CADA DÍA
-   ============================================================ */
+/* =====================================================
+   MESSAGES DES 12 JOURS
+   ===================================================== */
 
 const sorpresas = [
 
     {
-        titulo: "Jour 1 🎁",
-        texto: `Coucou mi brillitos
+        titulo: "Jour 1 🎄",
+        texto: `Coucou mi brillitos…
 
-J'espère que ça te fasse plaisir ce petit calendrier que je t'ai préparé.
-Chaque jour, tu devras venir ici et découvrir ton prochain mot.
-
-Aujourd'hui, je vais m'arrêter en disant juste les premiers mots qui me viennent .
+Je voulais commencer ce petit calendrier avec quelque chose de simple :
 
 Je t'aime. 💛`
     },
 
     {
         titulo: "Jour 2 🎁",
-        texto: `Voilà ici pour le 2ème jour suuu
+        texto: `Voilà ici pour le 2ème jour suuu…
 
-Ça me fait un très grand plaisir de te revoir ici mon coeur 💛.
+Vraiment t'es la meilleure.
 
-J'ai jamais assez de mots pour t'expliquer jusqu'à quel point je t'aime 🥰🥰.
-
-Vraiement t'es la meilleure et j'espère pouvoir être toujours avec toi.`
+Et je suis tellement heureux de pouvoir partager tout ça avec toi. ❤️`
     },
 
     {
-        titulo: "Jour 3 🎁",
-        texto: `La meilleure du monde
+        titulo: "Jour 3 ✨",
+        texto: `La meilleure du monde…
 
-La plus belle, celle qui illumine mes jours ☀️.
+Je ne sais même pas comment expliquer à quel point tu comptes pour moi.
 
-La verité que la vie sans toi serait tellement sombre et triste.
-
-Je pense j'aurais jamais pensé d'être si heureux 😘😘  `
+Je suis vraiment chanceux de t'avoir dans ma vie. ❤️`
     },
 
     {
-        titulo: "Jour 4 🎁",
-        texto: `Brillitos
+        titulo: "Jour 4 💛",
+        texto: `Brillitos…
 
-Niña bonita. Mi amor. Mi corazón 💛.
+Niña bonita.
+Mi amor.
+Mi corazón.
 
-Tantas palabras bonitas que tengo para describirte que podría pasar una vida entera haciendolo.
-
-Te amo con toda mi alma 😘😘 `
+Tout simplement toi. ❤️`
     },
 
     {
-        titulo: "Jour 5 🎁",
-        texto: `La verité, il faut lui dire à aucun. Mais en vrai y a pas un top.
-Je t'aime toi, kokin, tornade, victor et carotte au même niveau (surtout toi).
-Je m'imaginais jamais avec des animals, mais grâce à toi j'ai appris quest-ce que c'est "avoir" un animal et j'adore, je peux pas concevoir une vie sans toi ni eux maintenant. `
+        titulo: "Jour 5 🎄",
+        texto: `La vérité, il faut lui dire à aucun…
+
+Kokin, tornade, Victor et Carotte…
+
+Voilà, maintenant tu sais. 😂❤️`
     },
 
     {
-        titulo: "Jour 6 🎁",
-        texto: `Quand je te vois je l'impression de voire une ouevre d'art.
+        titulo: "Jour 6 🎨",
+        texto: `Quand je te vois j'ai l'impression de voir une œuvre d'art…
 
-C'est pas normal d'être si belle. Pour pouvoir d'écrire ta beauté il faudrait écrire une nouvelle langue au niveau de ta existence 😘😘.
+Vraiment, t'es magnifique.
 
-Je me perds dans tes beaux yeux, ton incroyable cheveux, ta façon de parler, ta façon d'agir, c'est juste incomparable 😍😍 `
+Et pas seulement extérieurement. ❤️`
     },
 
     {
-        titulo: "Jour 7 🎁",
-        texto:  `Et voilà. 9 MOIS ! 9 meraveilleus mois ou la pawtitude fait que grandir.
+        titulo: "Jour 7 ❤️",
+        texto: `9 mois…
 
-T'arrives a me dire ça fait 1 année que je ferais 9 mois avec une fille, je l'aurais pas cru, mais en plus tu me dis qu'elle serait toi, je l'aurais jamais pu imaginer.
-Chaque journée avec toi est incore plus belle que l'anterieure, et je tombe chaque fois plus dans cette amour que t'as fait ressortir que je peux pas imaginer une limite.
-Je m'imagine pas juste un vie avec toi, je m'imagine c'est toi et moi toujours. Même après la mort, même si on est en vie à nouveau. Je suis sûr que c'est qu'on a c'est si spècial que ça traspasse les limites de temps et de l'univers.
-Te quiero un monton brillitos 💛 `
+9 mois que tu fais partie de ma vie.
+
+Et j'espère que ce n'est que le début d'une très longue histoire. ❤️`
     },
 
     {
-        titulo: "Jour 8 🎁",
-        texto: `Quoi dire? Je sais pas. Ça m'arrive de plus avoir de mots et c'est chiant. Mais au même temps, questce que je t'ai pas déjà dit? 
+        titulo: "Jour 8 🐨",
+        texto: `Quoi dire ?
 
-Chaque moment je me rappele de toi je fais une tête que je connaissait pas. Chaque fois j'essaie de parler j'ai peur de dire un mauvais truc, de me tromper.
+Je sais pas…
 
-Mais après je me rappele que tout ce que j'ai à dire c'est de l'amour que je resents pour toi et comment j'adore cette petite koala d'amour qui est dans ma vie 🥰🥰`
+Petite koala d'amour. 🐨❤️
+
+Juste envie de te faire un gros câlin.`
     },
 
     {
-        titulo: "Jour 9 🎁",
-        texto: `Dire que je te connais c'est pas facile. Comment je peux faire cette affirmation si chaque fois je découvre un nouveau truc avec toi
+        titulo: "Jour 9 💕",
+        texto: `Dire que je te connais c'est pas facile…
 
-Un nouveau aspecte de ta vie, de tes sentiments, de tes peurs. Comme l'autre fois que j'ai vu ton vrai rire après un moment.
+Parce qu'il y a tellement de choses que j'aime chez toi.
 
-Le plaisir qui me provoque te faire sentir comme ça est exceptionnel et je le changerais pour rien du monde. J'espère y arriver toujours à faire ça 😘😘`
+Et chaque jour je découvre encore quelque chose de nouveau. ❤️`
     },
 
     {
-        titulo: "Jour 10 🎁",
-        texto:  `Je t'aime. Voilà. J'ai tout dit dès que je ressents. 
+        titulo: "Jour 10 ❤️",
+        texto: `Je t'aime.
 
-FAUX. Je t'aime, te quiero, te amo, te adoro. Quand tu fais l'enfant, les moments coquins, les blagues, les valabas, m'eloigner de toi, j'aime tout ce qu'on construit ensemble et j'ai hâte de continuer à construire des trucs à tes côtés. 
+Voilà…
 
-Je veux dormir à ton côté, être là pour les moments difficiles, faciles, tes pleures, tes angoisses, je suis là pour tout ça et encore plus 💛💛`
+FAUX.
+
+Je t'aime, te quiero, te amo… ❤️
+
+Et même ça ne suffit pas pour dire tout ce que je ressens.`
     },
 
     {
-        titulo: "Jour 11 🎁",
-        texto:  `Lo eres todo. Une des premieres chansons je t'ai dit et qui veut dire que t'es tout.
+        titulo: "Jour 11 🌟",
+        texto: `Lo eres todo…
 
-Et oui mon coeur, t'es tout ce que je désire, que j'aime et que je veux dans cette vie et toutes les prochaines. Si le multiverse existe, et surement il le fait, je me permets de dire que je suis dans toutes les relités avec toi.
+Tu es une personne incroyable.
 
-Tes bisous, tes calins, tes regards, je peux juste m'arreter et admirer toutes cettes actions d'amour et affection que tu me donnes et les rendre avec au moins la même force 😘😘`
+Et je suis tellement heureux de pouvoir vivre toutes ces petites choses avec toi. ❤️`
     },
 
     {
-        titulo: "Jour 12 🎁",
-        texto: `Et désolé, mais on arrive à la fin. J'aurais bien aimé faire un peu plus car tu mérites encore plus que juste 12 jours. J'aimerais bien pouvoir te donner tout ce que tu mérites.
+        titulo: "Jour 12 🎄❤️",
+        texto: `Joyeux Noël mon amour. 🎄❤️
 
-Mais actuellement je peux faire que ça, et je me permets de dire que les prochaines fois t'aurais bien plus ou avec plus d'amour, mais jamais moins que ça.
+Notre premier Noël ensemble.
 
-Je t'aime et j'aime le fait de passer notre premier noel ensemble, même si on sera pas ensemble physiquement, je t'aurais dans mon coeur le 24, 25, 31 et le 2027 et toute la suite.
+J'espère que ce n'est que le premier d'une très longue liste.
 
-Je t'aime et je sais que tu m'aimes aussi, et ça c'est un truc si difficile de trouver et si beau, que je pense le garder pour toujours.
+Merci d'être toi.
+Merci d'être dans ma vie.
 
-T'as pas juste les mots comme cadeau, une fois fini je te passerais toutes les images de façon tu puisses les garder mon coeur 💛.
+Je t'aime plus que tout.
 
-Et rappele toi toujours, je sais pas encore pourquoi mais juste "chachacha" et, j'espère tu comprendras tout toujours, de la même façon que tu m'as fait et tu continues à me faire comprendre ce que c'est l'amour.
-
-Je t'aime brillitos, ton beau-parleur😘😘 `
+Joyeux Noël, mi brillitos. ❤️`
     }
 
 ];
 
 
-/* ============================================================
-   VARIABLES
-   ============================================================ */
+/* =====================================================
+   ÉLÉMENTS HTML
+   ===================================================== */
 
-const fondo = document.getElementById("fondo");
+const fond = document.getElementById("fond");
+
+const contenido = document.getElementById("contenu");
+
 const calendario = document.getElementById("calendario");
-const estado = document.getElementById("estado");
 
-let ultimoDiaDesbloqueado = -1;
+const estado = document.getElementById("etat");
 
-const inicioPrueba = Date.now();
+const modal = document.getElementById("modal");
+
+const tituloModal = document.getElementById("titreModal");
+
+const textoModal = document.getElementById("texto");
+
+const botonCerrar = document.getElementById("fermer");
+
+const pantallaNegra = document.getElementById("ecranNoir");
 
 
-/* ============================================================
-   ¿CUÁNTOS DÍAS ESTÁN DESBLOQUEADOS?
-   ============================================================ */
+/* =====================================================
+   DÉTERMINER LE JOUR DÉVERROUILLÉ
+   ===================================================== */
 
 function obtenerDiaDesbloqueado() {
 
     /*
-       Prueba manual de un día concreto.
-    */
-    if (DIA_PRUEBA_FIJO !== null) {
-
-        return Math.max(
-            0,
-            Math.min(12, DIA_PRUEBA_FIJO)
-        );
-    }
-
-
-    /*
-       MODO PRUEBA
+       MODE TEST
     */
 
     if (MODO_PRUEBA) {
-
-        const segundos = Math.floor(
-            (Date.now() - inicioPrueba) / 1000
-        );
-
-        return Math.min(
-            12,
-            1 + Math.floor(
-                segundos / SEGUNDOS_POR_DIA
-            )
-        );
+        return 12;
     }
 
 
     /*
-       MODO REAL
+       MODE RÉEL
     */
 
     const ahora = new Date();
@@ -549,39 +601,47 @@ function obtenerDiaDesbloqueado() {
 
 
     /*
-       Diciembre = mes 11.
-
-       Fuera de diciembre no se abre ningún día.
+       Novembre ou avant
+       => rien n'est visible
     */
 
-    if (mes !== 11) {
+    if (mes < 11) {
         return 0;
     }
 
 
-    return Math.min(12, dia);
+    /*
+       Décembre
+    */
+
+    if (mes === 11) {
+
+        if (dia < 1) {
+            return 0;
+        }
+
+        if (dia >= 12) {
+            return 12;
+        }
+
+        return dia;
+    }
+
+
+    /*
+       Après décembre
+       => tous les jours restent disponibles
+    */
+
+    return 12;
 }
 
 
-/* ============================================================
-   CAMBIAR EL FONDO
-   ============================================================ */
+/* =====================================================
+   CHANGER LE FOND
+   ===================================================== */
 
-/*
-   Esta función es la parte importante.
-
-   Si numero = 1:
-
-       fondo = dia1.png
-
-   Si numero = 2:
-
-       fondo = dia2.png
-
-   etc.
-*/
-
-function cambiarFondo(numero, animar = false) {
+function cambiarFondo(numero) {
 
     if (numero < 1 || numero > 12) {
         return;
@@ -589,265 +649,265 @@ function cambiarFondo(numero, animar = false) {
 
     const nuevaImagen = `dia${numero}.png`;
 
-    /*
-       Cambio instantáneo: se usa al iniciar la página.
-    */
-    if (!animar) {
-        fondo.style.backgroundImage = `url("${nuevaImagen}")`;
-        return;
-    }
-
-    /*
-       Para la animación guardamos la imagen anterior
-       en las 12 piezas.
-    */
-    const fondoAnterior = getComputedStyle(fondo).backgroundImage;
-
-    fragmentos.forEach(fragmento => {
-        fragmento.style.backgroundImage = fondoAnterior;
-        fragmento.style.animation = "none";
-    });
-
-    /*
-       Forzamos un pequeño reflow para poder repetir
-       la animación varias veces.
-    */
-    void transicion.offsetWidth;
-
-    transicion.classList.remove("activa");
-    void transicion.offsetWidth;
-
-    /*
-       Ponemos la imagen nueva debajo de las piezas.
-       En cuanto las piezas se separan desde el centro,
-       aparece la nueva imagen.
-    */
-    fondo.style.backgroundImage = `url("${nuevaImagen}")`;
-
-    transicion.classList.add("activa");
-
-    /*
-       Quitamos la capa al terminar.
-    */
-    setTimeout(() => {
-        transicion.classList.remove("activa");
-    }, 1250);
+    fond.style.backgroundImage = `url("${nuevaImagen}")`;
 }
 
 
-/* ============================================================
-   CREAR LOS 12 DÍAS
-   ============================================================ */
+/* =====================================================
+   OUVRIR UN JOUR
+   ===================================================== */
 
-function crearCalendario(diaDesbloqueado) {
+function abrirDia(numero) {
+
+    const diaDesbloqueado = obtenerDiaDesbloqueado();
+
+    if (numero > diaDesbloqueado) {
+        return;
+    }
+
+
+    /*
+       Changer le fond immédiatement
+    */
+
+    cambiarFondo(numero);
+
+
+    /*
+       Afficher le message
+    */
+
+    const sorpresa = sorpresas[numero - 1];
+
+    if (!sorpresa) {
+        return;
+    }
+
+    tituloModal.textContent = sorpresa.titulo;
+
+    textoModal.textContent = sorpresa.texto;
+
+    modal.style.display = "flex";
+}
+
+
+/* =====================================================
+   FERMER LA MODALE
+   ===================================================== */
+
+function cerrarModal() {
+
+    modal.style.display = "none";
+}
+
+
+/* =====================================================
+   CRÉER LE CALENDRIER
+   ===================================================== */
+
+function crearCalendario() {
 
     calendario.innerHTML = "";
 
 
+    const diaDesbloqueado = obtenerDiaDesbloqueado();
+
+
     for (let numero = 1; numero <= 12; numero++) {
 
-        const boton = document.createElement("button");
+        const elemento = document.createElement("div");
 
-        boton.className = "dia";
+        elemento.className = "dia";
 
 
         /*
-           Si todavía no ha llegado ese día,
-           queda bloqueado.
+           Numéro
+        */
+
+        const numeroElemento = document.createElement("div");
+
+        numeroElemento.className = "numero";
+
+        numeroElemento.textContent = numero;
+
+        elemento.appendChild(numeroElemento);
+
+
+        /*
+           Jour verrouillé
         */
 
         if (numero > diaDesbloqueado) {
 
-            boton.classList.add("bloqueado");
+            elemento.classList.add("verrouille");
+
+            const cadenas = document.createElement("div");
+
+            cadenas.className = "cadenas";
+
+            cadenas.textContent = "🔒";
+
+            elemento.appendChild(cadenas);
 
         }
 
 
-        boton.innerHTML = `
-            <span class="numero">${numero}</span>
-        `;
-
-
         /*
-           AL HACER CLICK:
-
-           1. Solo funciona si está desbloqueado.
-           2. Cambia el fondo al diseño de ese día.
-           3. Abre la sorpresa.
+           Clic
         */
 
-        boton.addEventListener("click", function() {
+        elemento.addEventListener("click", function() {
 
-            if (numero <= diaDesbloqueado) {
-
-                cambiarFondo(numero);
-
-                abrirSorpresa(numero);
-
-            }
+            abrirDia(numero);
 
         });
 
 
-        calendario.appendChild(boton);
+        calendario.appendChild(elemento);
     }
 }
 
 
-/* ============================================================
-   ABRIR LA SORPRESA
-   ============================================================ */
-
-function abrirSorpresa(numero) {
-
-    const sorpresa = sorpresas[numero - 1];
-
-
-    document.getElementById("titulo").textContent =
-        sorpresa.titulo;
-
-
-    document.getElementById("texto").textContent =
-        sorpresa.texto;
-
-
-    document.getElementById("modal").style.display =
-        "flex";
-}
-
-
-/* ============================================================
-   CERRAR
-   ============================================================ */
-
-function cerrarModal() {
-
-    document.getElementById("modal").style.display =
-        "none";
-}
-
-
-/*
-   Cerrar haciendo click fuera.
-*/
-
-document.getElementById("modal").addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === this) {
-
-            cerrarModal();
-
-        }
-
-    }
-);
-
-
-/*
-   Cerrar con ESC.
-*/
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Escape") {
-
-            cerrarModal();
-
-        }
-
-    }
-);
-
-
-/* ============================================================
-   ACTUALIZACIÓN AUTOMÁTICA
-   ============================================================ */
+/* =====================================================
+   ACTUALISER
+   ===================================================== */
 
 function actualizar() {
 
-    const diaDesbloqueado =
-        obtenerDiaDesbloqueado();
+    const diaDesbloqueado = obtenerDiaDesbloqueado();
 
 
     /*
-       Solo hacemos cambios cuando aparece
-       un nuevo día.
+       AVANT LE 1er DÉCEMBRE
+       
+       => écran complètement noir
     */
 
-    if (
-        diaDesbloqueado !==
-        ultimoDiaDesbloqueado
-    ) {
+    if (diaDesbloqueado === 0) {
 
-        ultimoDiaDesbloqueado =
-            diaDesbloqueado;
+        pantallaNegra.style.display = "block";
 
+        contenido.style.display = "none";
 
-        crearCalendario(
-            diaDesbloqueado
-        );
+        fond.style.display = "none";
 
-
-        /*
-           Cuando aparece automáticamente
-           un nuevo día, ponemos su fondo.
-        */
-
-        if (diaDesbloqueado > 0) {
-
-            /*
-               La primera carga es instantánea.
-               A partir de ahí, cada nuevo día rompe
-               el fondo anterior desde el centro.
-            */
-            cambiarFondo(diaDesbloqueado);
-
-        }
-
-
-        if (diaDesbloqueado === 0) {
-
-            estado.textContent =
-                "🎄 Le calendrier s'ouvrira le 1er décembre 🎄";
-
-        }
-
-        else if (diaDesbloqueado < 12) {
-
-            estado.textContent =
-                `🎁 Jour ${diaDesbloqueado} — ` +
-                `${diaDesbloqueado} jour(s) déverrouillé(s)`;
-
-        }
-
-        else {
-
-            estado.textContent =
-                "🎄 Tous les jours sont déverrouillés ! 🎄";
-
-        }
-
+        return;
     }
 
+
+    /*
+       À partir du 1er décembre
+       
+       => calendrier visible
+    */
+
+    pantallaNegra.style.display = "none";
+
+    contenido.style.display = "flex";
+
+    fond.style.display = "block";
+
+
+    /*
+       Message d'état
+    */
+
+    if (diaDesbloqueado >= 12) {
+
+        estado.textContent =
+            "🎄 Tous les jours sont déverrouillés ! 🎄";
+
+    } else {
+
+        estado.textContent =
+            `🎁 Jour ${diaDesbloqueado} — ${diaDesbloqueado} jour(s) déverrouillé(s)`;
+    }
+
+
+    /*
+       Créer le calendrier
+    */
+
+    crearCalendario();
+
+
+    /*
+       Afficher automatiquement le fond
+       du dernier jour disponible.
+    */
+
+    cambiarFondo(diaDesbloqueado);
 }
 
 
-/*
-   Comprobar cada segundo.
+/* =====================================================
+   FERMER AVEC LE BOUTON
+   ===================================================== */
 
-   Esto hace que el cambio de día sea automático
-   sin tener que recargar la página.
-*/
+botonCerrar.addEventListener("click", function() {
+
+    cerrarModal();
+
+});
+
+
+/* =====================================================
+   FERMER EN CLIQUANT À L'EXTÉRIEUR
+   ===================================================== */
+
+modal.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+
+        cerrarModal();
+
+    }
+
+});
+
+
+/* =====================================================
+   FERMER AVEC ESC
+   ===================================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        cerrarModal();
+
+    }
+
+});
+
+
+/* =====================================================
+   PREMIÈRE MISE À JOUR
+   ===================================================== */
 
 actualizar();
 
-setInterval(actualizar, 1000);
+
+/* =====================================================
+   VÉRIFICATION AUTOMATIQUE
+   ===================================================== */
+
+/*
+   Vérifie régulièrement la date.
+
+   Ainsi, si la page reste ouverte
+   pendant le passage au jour suivant,
+   le nouveau jour apparaît automatiquement.
+*/
+
+setInterval(function() {
+
+    actualizar();
+
+}, 60000);
 
 </script>
 
 </body>
 </html>
+```
