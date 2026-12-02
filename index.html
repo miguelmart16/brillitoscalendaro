@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -351,16 +350,7 @@ h1 {
 
 <body>
 
-<!-- =========================
-     FOND
-     ========================= -->
-
 <div id="fond"></div>
-
-
-<!-- =========================
-     CONTENU
-     ========================= -->
 
 <div id="contenu">
 
@@ -371,11 +361,6 @@ h1 {
     <div id="calendario"></div>
 
 </div>
-
-
-<!-- =========================
-     MODALE
-     ========================= -->
 
 <div id="modal">
 
@@ -400,11 +385,20 @@ h1 {
    CONFIGURATION
    ===================================================== */
 
+/*
+   true  = MODE TEST (chaque pas dure DUREE_TEST)
+   false = MODE RÉEL
+*/
+
 const MODO_PRUEBA = false;
+
+const DUREE_TEST = 2 * 1000;   // 20 secondes par pas
+
+const debutTest = Date.now();
 
 
 /* =====================================================
-   MESSAGES COMPLETS
+   MESSAGES
    ===================================================== */
 
 const sorpresas = [
@@ -438,7 +432,9 @@ La plus belle, celle qui illumine mes jours ☀️.
 
 La verité que la vie sans toi serait tellement sombre et triste.
 
-Je pense j'aurais jamais pensé d'être si heureux 😘😘`
+Je pense j'aurais jamais pensé d'être si heureux 😘😘.
+
+Profite aussi de la nouvelle compagnie que t'as 🦌`
     },
 
     {
@@ -535,11 +531,24 @@ Je t'aime brillitos, ton beau-parleur😘😘`
 
 
 /* =====================================================
+   ÉTAPES DU 3 DÉCEMBRE
+   (le fond reste dia3.png, seul le message change)
+   ===================================================== */
+
+const ETAPES_3_DEC = [
+    { h: 0,  m: 0,  msg: "😘Tu pensais ça serait toujours pareil? Attends un peu ..." },
+    { h: 7,  m: 0,  msg: "☀️ Bonjour mon coeur, je voulais dire que je t'aime..." },
+    { h: 12, m: 0,  msg: "💛 Bon ap brillitos, j'espère que ta journée se passe bien..." },
+    { h: 15, m: 30, msg: "🥰 Ça approche mon coeur, j'arrive en pas beacoup..." },
+    { h: 21, m: 20, msg: "🎄 Finalement ensemle! Ouvrons-le ensemble ❤️", ouvre: true }
+];
+
+
+/* =====================================================
    ÉLÉMENTS
    ===================================================== */
 
 const fond = document.getElementById("fond");
-const contenido = document.getElementById("contenu");
 const calendario = document.getElementById("calendario");
 const estado = document.getElementById("etat");
 
@@ -550,67 +559,209 @@ const botonCerrar = document.getElementById("fermer");
 
 
 /* =====================================================
-   JOUR ACTUEL
+   OUTILS
    ===================================================== */
 
-function obtenerDiaActual() {
+function formaterCompteARebours(milliseconds) {
 
-    if (MODO_PRUEBA) {
-        return 12;
+    const total = Math.max(0, Math.ceil(milliseconds / 1000));
+
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+
+    return String(h).padStart(2, "0") + " h " +
+           String(m).padStart(2, "0") + " min " +
+           String(s).padStart(2, "0") + " s";
+}
+
+function messageNormal(jour) {
+
+    if (jour >= 12) {
+        return "🎄 Tous les jours sont déverrouillés ! 🎄";
     }
 
-    const ahora = new Date();
-
-    const mes = ahora.getMonth();
-    const dia = ahora.getDate();
-
-
-    /*
-       Avant décembre :
-       jour 0
-    */
-
-    if (mes < 11) {
-        return 0;
-    }
-
-
-    /*
-       Décembre
-    */
-
-    if (mes === 11) {
-
-        if (dia >= 1 && dia <= 12) {
-            return dia;
-        }
-
-        if (dia > 12) {
-            return 12;
-        }
-
-        return 0;
-    }
-
-
-    /*
-       Après décembre :
-       tous les jours restent disponibles.
-    */
-
-    return 12;
+    return `🎁 Jour ${jour} — ${jour} jour(s) déverrouillé(s)`;
 }
 
 
 /* =====================================================
-   CHANGER LE FOND
+   ÉTAT EN MODE TEST
+   Chaque pas dure DUREE_TEST :
+   0       = avant le jour 1
+   1, 2    = jours 1 et 2
+   3 à 7   = les 5 étapes du 3 décembre (fond dia3.png)
+             (la case 3 s'ouvre à la dernière étape)
+   8 à 16  = jours 4 à 12
    ===================================================== */
 
-function cambiarFondo(numero) {
+function etatTest() {
 
-    const nuevaImagen = `dia${numero}.png`;
+    const ecoule = Date.now() - debutTest;
+    const pas = Math.floor(ecoule / DUREE_TEST);
+    const reste = DUREE_TEST - (ecoule % DUREE_TEST);
 
-    fond.style.backgroundImage = `url("${nuevaImagen}")`;
+    // Avant le jour 1
+    if (pas === 0) {
+        return {
+            debloque: 0,
+            image: 0,
+            message: "🌙 Attends mon coeur...",
+            reste: reste
+        };
+    }
+
+    // Jours 1 et 2
+    if (pas <= 2) {
+        return {
+            debloque: pas,
+            image: pas,
+            message: messageNormal(pas),
+            reste: null
+        };
+    }
+
+    // Le "3 décembre" : 5 étapes
+    if (pas <= 7) {
+
+        const etape = ETAPES_3_DEC[pas - 3];
+
+        return {
+            debloque: etape.ouvre ? 3 : 2,
+            image: 3,
+            message: etape.msg,
+            reste: etape.ouvre ? null : reste
+        };
+    }
+
+    // Jours 4 à 12
+    const jour = Math.min(pas - 4, 12);
+
+    return {
+        debloque: jour,
+        image: jour,
+        message: messageNormal(jour),
+        reste: null
+    };
+}
+
+
+/* =====================================================
+   ÉTAT EN MODE RÉEL
+   ===================================================== */
+
+function etatReel() {
+
+    const maintenant = new Date();
+
+    const mois = maintenant.getMonth();
+    const jour = maintenant.getDate();
+
+    // Avant décembre
+    if (mois < 11) {
+
+        const premierDecembre =
+            new Date(maintenant.getFullYear(), 11, 1, 0, 0, 0, 0);
+
+        return {
+            debloque: 0,
+            image: 0,
+            message: "🌙 Attends mon coeur...",
+            reste: premierDecembre - maintenant
+        };
+    }
+
+    // 3 décembre : étapes spéciales
+    if (jour === 3) {
+
+        let index = 0;
+
+        for (let i = 0; i < ETAPES_3_DEC.length; i++) {
+
+            const e = ETAPES_3_DEC[i];
+
+            const moment = new Date(
+                maintenant.getFullYear(), 11, 3, e.h, e.m, 0, 0
+            );
+
+            if (moment <= maintenant) {
+                index = i;
+            }
+        }
+
+        const etape = ETAPES_3_DEC[index];
+        const suivante = ETAPES_3_DEC[index + 1];
+
+        let reste = null;
+
+        if (suivante) {
+
+            const momentSuivant = new Date(
+                maintenant.getFullYear(), 11, 3, suivante.h, suivante.m, 0, 0
+            );
+
+            reste = momentSuivant - maintenant;
+        }
+
+        return {
+            debloque: etape.ouvre ? 3 : 2,
+            image: 3,
+            message: etape.msg,
+            reste: reste
+        };
+    }
+
+    // Fonctionnement normal (jours 1, 2, 4, 5, ...)
+    const jourCalendrier = Math.min(jour, 12);
+
+    return {
+        debloque: jourCalendrier,
+        image: jourCalendrier,
+        message: messageNormal(jourCalendrier),
+        reste: null
+    };
+}
+
+
+function obtenirEtat() {
+    return MODO_PRUEBA ? etatTest() : etatReel();
+}
+
+
+/* =====================================================
+   FOND
+   - imageAuto    : l'image décidée par le calendrier
+   - imageManuelle: l'image choisie en cliquant une case
+                    (elle reste jusqu'à ce que l'image
+                    automatique change)
+   ===================================================== */
+
+let imageAuto = null;
+let imageManuelle = null;
+let imageAffichee = null;
+
+function afficherImage(numero) {
+
+    if (imageAffichee === numero) {
+        return;
+    }
+
+    imageAffichee = numero;
+
+    fond.style.backgroundImage = `url("dia${numero}.png")`;
+}
+
+function appliquerImageAuto(numero) {
+
+    // Si l'image automatique change, on oublie le clic manuel
+    if (numero !== imageAuto) {
+        imageAuto = numero;
+        imageManuelle = null;
+    }
+
+    afficherImage(
+        imageManuelle !== null ? imageManuelle : imageAuto
+    );
 }
 
 
@@ -618,30 +769,18 @@ function cambiarFondo(numero) {
    OUVRIR UN JOUR
    ===================================================== */
 
+let debloqueActuel = 0;
+
 function abrirDia(numero) {
 
-    const diaActual = obtenerDiaActual();
-
-
-    /*
-       Jour futur = verrouillé
-    */
-
-    if (numero > diaActual) {
+    // Jour futur = verrouillé
+    if (numero > debloqueActuel) {
         return;
     }
 
-
-    /*
-       Changer le fond
-    */
-
-    cambiarFondo(numero);
-
-
-    /*
-       Récupérer le message
-    */
+    // On montre l'image correspondante et on la garde
+    imageManuelle = numero;
+    afficherImage(numero);
 
     const sorpresa = sorpresas[numero - 1];
 
@@ -649,13 +788,7 @@ function abrirDia(numero) {
         return;
     }
 
-
-    /*
-       Afficher le message
-    */
-
     tituloModal.textContent = sorpresa.titulo;
-
     textoModal.textContent = sorpresa.texto;
 
     modal.style.display = "flex";
@@ -666,61 +799,35 @@ function abrirDia(numero) {
    CRÉER LE CALENDRIER
    ===================================================== */
 
-function crearCalendario() {
+function crearCalendario(debloque) {
 
     calendario.innerHTML = "";
-
-    const diaActual = obtenerDiaActual();
-
 
     for (let numero = 1; numero <= 12; numero++) {
 
         const elemento = document.createElement("div");
-
         elemento.className = "dia";
 
-
-        /*
-           Numéro
-        */
-
         const numeroElemento = document.createElement("div");
-
         numeroElemento.className = "numero";
-
         numeroElemento.textContent = numero;
 
         elemento.appendChild(numeroElemento);
 
-
-        /*
-           Jour verrouillé
-        */
-
-        if (numero > diaActual) {
+        if (numero > debloque) {
 
             elemento.classList.add("verrouille");
 
             const cadenas = document.createElement("div");
-
             cadenas.className = "cadenas";
-
             cadenas.textContent = "🔒";
 
             elemento.appendChild(cadenas);
         }
 
-
-        /*
-           Clic
-        */
-
-        elemento.addEventListener("click", function() {
-
+        elemento.addEventListener("click", function () {
             abrirDia(numero);
-
         });
-
 
         calendario.appendChild(elemento);
     }
@@ -731,73 +838,44 @@ function crearCalendario() {
    ACTUALISER
    ===================================================== */
 
+let debloqueDessine = -1;
+let dernierTexteEtat = "";
+
 function actualizar() {
 
-    const diaActual = obtenerDiaActual();
+    const etat = obtenirEtat();
 
+    debloqueActuel = etat.debloque;
 
-    /*
-       AVANT LE 1er DÉCEMBRE
-
-       Toutes les cases sont visibles
-       Toutes les cases sont verrouillées
-       Fond = dia0.png
-    */
-
-    if (diaActual === 0) {
-
-        contenido.style.display = "flex";
-
-        fond.style.display = "block";
-
-        cambiarFondo(0);
-
-        estado.textContent =
-            "❤️ Attends jusqu'à demain mon coeur ❤️";
-
-        crearCalendario();
-
-        return;
+    // On ne reconstruit la grille que si l'état a changé
+    if (etat.debloque !== debloqueDessine) {
+        crearCalendario(etat.debloque);
+        debloqueDessine = etat.debloque;
     }
 
+    appliquerImageAuto(etat.image);
 
-    /*
-       À partir du 1er décembre
-    */
+    let html;
 
-    contenido.style.display = "flex";
+    if (etat.reste !== null) {
 
-    fond.style.display = "block";
-
-
-    /*
-       Message d'état
-    */
-
-    if (diaActual >= 12) {
-
-        estado.textContent =
-            "🎄 Tous les jours sont déverrouillés ! 🎄";
+        html =
+            etat.message +
+            "<br>" +
+            "💛 Reviens dans " +
+            formaterCompteARebours(etat.reste) +
+            " mon coeur...";
 
     } else {
 
-        estado.textContent =
-            `🎁 Jour ${diaActual} — ${diaActual} jour(s) déverrouillé(s)`;
+        html = etat.message;
     }
 
-
-    /*
-       Créer le calendrier
-    */
-
-    crearCalendario();
-
-
-    /*
-       Fond du jour actuel
-    */
-
-    cambiarFondo(diaActual);
+    // On ne touche au texte que s'il a changé
+    if (html !== dernierTexteEtat) {
+        estado.innerHTML = html;
+        dernierTexteEtat = html;
+    }
 }
 
 
@@ -805,40 +883,22 @@ function actualizar() {
    FERMER LA MODALE
    ===================================================== */
 
-botonCerrar.addEventListener("click", function() {
-
+botonCerrar.addEventListener("click", function () {
     modal.style.display = "none";
-
 });
 
-
-/* =====================================================
-   FERMER EN CLIQUANT À L'EXTÉRIEUR
-   ===================================================== */
-
-modal.addEventListener("click", function(event) {
+modal.addEventListener("click", function (event) {
 
     if (event.target === modal) {
-
         modal.style.display = "none";
-
     }
-
 });
 
-
-/* =====================================================
-   FERMER AVEC ESC
-   ===================================================== */
-
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape") {
-
         modal.style.display = "none";
-
     }
-
 });
 
 
@@ -848,19 +908,10 @@ document.addEventListener("keydown", function(event) {
 
 actualizar();
 
-
-/* =====================================================
-   VÉRIFICATION AUTOMATIQUE
-   ===================================================== */
-
-setInterval(function() {
-
-    actualizar();
-
-}, 60000);
+// 4 fois par seconde : le mode test ne saute plus de pas
+setInterval(actualizar, 250);
 
 </script>
 
 </body>
 </html>
-```
